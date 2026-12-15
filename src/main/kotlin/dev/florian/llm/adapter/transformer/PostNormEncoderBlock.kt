@@ -9,22 +9,19 @@ import org.ejml.simple.SimpleMatrix
 class PostNormEncoderBlock(
     private val attention: MultiHeadAttention,
     private val feedForward: FeedForward,
-    private val attentionNorm: LayerNorm,
-    private val feedForwardNorm: LayerNorm,
-    private val attentionDropout: Dropout = Dropout(0.1),
-    private val feedForwardDropout: Dropout = Dropout(0.1)
+    attentionNorm: LayerNorm,
+    feedForwardNorm: LayerNorm,
+    attentionDropout: Dropout = Dropout(0.1),
+    feedForwardDropout: Dropout = Dropout(0.1)
 ) {
+    private val attentionResidual: PostNormResidual = PostNormResidual(attentionNorm, attentionDropout)
+    private val feedForwardResidual: PostNormResidual = PostNormResidual(feedForwardNorm, feedForwardDropout)
+
     fun compute(input: SimpleMatrix, training: Boolean): SimpleMatrix {
         val attentionOutput: SimpleMatrix = attention.compute(input)
-        val attentionDropoutOutput: SimpleMatrix = attentionDropout.apply(attentionOutput, training)
-        val attentionResidual: SimpleMatrix = input.plus(attentionDropoutOutput)
-        val attentionNormalized: SimpleMatrix = attentionNorm.compute(attentionResidual)
+        val attentionNormalized: SimpleMatrix = attentionResidual.apply(input, attentionOutput, training)
 
         val feedForwardOutput: SimpleMatrix = feedForward.compute(attentionNormalized)
-        val feedForwardDropoutOutput: SimpleMatrix = feedForwardDropout.apply(feedForwardOutput, training)
-        val feedForwardResidual: SimpleMatrix = attentionNormalized.plus(feedForwardDropoutOutput)
-        val feedForwardNormalized: SimpleMatrix = feedForwardNorm.compute(feedForwardResidual)
-
-        return feedForwardNormalized
+        return feedForwardResidual.apply(attentionNormalized, feedForwardOutput, training)
     }
 }

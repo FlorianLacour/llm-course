@@ -1,5 +1,67 @@
 # Progression
 
+## Clôture v1.7 demandée
+
+- Implémentation terminée, 70 tests actifs réussis ; commit, tag v1.7 et push demandés. Compréhension explicitement partielle selon Florian ; révisions renforcées requises.
+- Les rôles self/cross, memory et origine de Q/K/V restent prioritaires à réviser, avec schéma et questions une à la fois.
+- Aucun entraînement, loss, backward, padding, cache ni boucle de génération ; prochain chapitre V1.8 non commencé.
+- Une ancienne copie locale Embeddings.kt réapparue, non référencée, est conservée hors du commit ; implémentation de référence : adapter/embedding/EmbeddingTable.kt.
+
+
+## V1.7 — Forward complet vérifié
+
+- Forward assemblé par Florian : embeddings/positions source, encodeur vers memory, embeddings/positions cible, décodeur puis logits vocabulaire.
+- Validations des séquences non vides et longueur du masque ajoutées par l'agent ; calculs conservés.
+- Suite complète clean verify réussie : 70 tests actifs, aucun échec ni ignoré. Tests de causalité et dépendance à la source inclus.
+- Aucun TODO restant dans les sources principales. Modèle non entraîné ; loss, backward et génération hors périmètre actuel. Aucun commit/push de V1.7 effectué.
+
+## V1.7 — Résidu Post-Norm commun
+
+- À la demande de Florian, PostNormResidual regroupe dropout de la transformation, addition de l’entrée et normalisation. Encodeur/décodeur réutilisent ce composant.
+- Assemblage du décodeur déjà écrit par Florian conservé ; appel causalMask.generate corrigé en create pour correspondre au composant existant.
+- Une passe pédagogique globale est souhaitée par Florian en fin de parcours, pas une réécriture anticipée des mécanismes.
+
+
+## V1.7 — Multi-head commun
+
+- À la demande de Florian, MultiHeadCrossAttention est supprimée : MultiHeadAttention possède un seul assemblage têtes/concaténation/WO pour self et cross.
+- Self : compute(input, mask) ; cross : compute(queryInput, memory, null). Les instances restent configurées avec leurs propres têtes et poids.
+- Port AttentionHeadComputation partagé ; AttentionHead et CrossAttentionHead conservent leurs projections respectives. Bloc décodeur et tests adaptés.
+- Vingt tests ciblés attention/encodeur réussis, aucun ignoré. Prochaine implémentation : PostNormDecoderBlock.compute.
+
+## V1.7 — Masque transmis aux têtes
+
+- À la demande de Florian, AttentionHead et MultiHeadAttention propagent le masque jusqu'au calcul commun d'attention. Les appels sans masque délèguent avec null, sans dupliquer les calculs.
+- Le masque agit sur les scores avant softmax ; les projections QKV restent identiques.
+
+## V1.7 — Schéma et projections cross-attention
+
+- Schéma ajouté à la page Notion Encoder et Decoder : self-attention du décodeur sur la réponse, cross-attention vers la requête encodée ; memory est la sortie encodeur H.
+- Validations ajoutées à LinearCrossAttentionProjection à la demande de Florian ; produits écrits par Florian conservés.
+- Ancienne copie réapparue et corrompue de domain/model/LinearQkvProjection supprimée ; l'implémentation actuelle reste dans adapter/projection.
+- Prochaine méthode pédagogique : CrossAttentionHead.compute, projection puis attention rectangulaire sans masque causal de source.
+
+## V1.7 — Calcul d'attention commun
+
+- À la demande de Florian, l'appel compute(qkv) délègue à compute(qkv, null). Un seul calcul pour attention carrée/rectangulaire et masque optionnel.
+- Ajout du masque après scaling, avant softmax ; scaledScores conserve les scores avant masque. Validation de la taille/valeurs du masque et compatibilité K/V.
+- L'ancienne attente rejetant Q/K de longueurs différentes est supprimée ; tests rectangulaires et délégation explicitent le nouveau contrat.
+
+## V1.7 — Softmax unifié
+
+- À la demande de Florian, une seule méthode RowWiseSoftmax.compute traite les scores finis ou déjà masqués par −∞. computeMasked supprimée ; calcul privé commun conservé.
+- Validations conservées : NaN/+∞ interdits et au moins un score fini par ligne ; masque appliqué par l’attention, pas par softmax.
+
+
+## V1.7 — Squelette encodeur/décodeur préparé
+
+- Compréhension cross-attention clarifiée progressivement : D côté réponse produit Q, mémoire encodeur H produit K/V ; chaque attention possède ses propres poids. Q n'est pas la projection finale vocabulaire.
+- Florian a reformulé query/recherche dans le message ; le point avait été laissé ouvert puis repris avec une seule position début. Réévaluer plus tard sans déclarer une maîtrise exhaustive.
+- Masque causal, calcul token par token et logits expliqués. Génération sans cache d'abord, KV cache en V3.
+- Nouvelles méthodes laissées en TODO ; anciennes méthodes V1.6 conservées. Ordre d'exercice dans docs/V1.7-ENCODER-DECODER.md.
+- Vérification du squelette : compilation réussie ; 45 tests précédents passent, 20 nouveaux tests actifs échouent sur les TODO ; aucun test ignoré.
+- Périmètre : masques, cross-attention, bloc décodeur, empilements, projection vocabulaire et forward. Aucun entraînement, padding ou boucle de génération dans ce squelette.
+
 ## Clôture et publication v1.6
 
 - Florian a assemblé les deux chemins Post-Norm ; LayerNorm/dropout fournis par l’agent à sa demande.

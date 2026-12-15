@@ -40,7 +40,7 @@ class RowWiseSoftmaxTest {
     }
 
     @Test
-    fun `rejects empty rows and non finite scores`() {
+    fun `rejects empty columns invalid scores and fully masked rows`() {
         assertThrows(IllegalArgumentException::class.java) { RowWiseSoftmax().compute(SimpleMatrix(1, 0)) }
         for (score: Double in listOf(Double.NaN, Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY)) {
             assertThrows(IllegalArgumentException::class.java) {

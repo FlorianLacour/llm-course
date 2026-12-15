@@ -41,10 +41,9 @@ class ScaledDotProductAttentionTest {
     }
 
     @Test
-    fun `rejects incompatible self attention shapes and zero key dimension`() {
+    fun `rejects incompatible key value shapes and zero key dimension`() {
         val invalid: List<QkvProjectionResult> = listOf(
             QkvProjectionResult(SimpleMatrix(2, 3), SimpleMatrix(2, 4), SimpleMatrix(2, 1)),
-            QkvProjectionResult(SimpleMatrix(3, 2), SimpleMatrix(2, 2), SimpleMatrix(2, 1)),
             QkvProjectionResult(SimpleMatrix(2, 2), SimpleMatrix(2, 2), SimpleMatrix(3, 1)),
             QkvProjectionResult(SimpleMatrix(2, 0), SimpleMatrix(2, 0), SimpleMatrix(2, 1))
         )

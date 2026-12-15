@@ -43,3 +43,11 @@
 - Dans le FFN, les biais sont des lignes ajoutées explicitement à chaque token ; SimpleMatrix.plus ne diffuse pas une ligne sur plusieurs lignes. Relu expose apply, le FFN expose compute.
 
 - Le bloc Post-Norm actuel normalise après chaque addition résiduelle ; transmettre training aux deux dropouts. C’est un forward encodeur non masqué : pas encore de dropout sur les poids d’attention, d’entraînement ou de backward.
+
+## Contrats de V1.7
+
+- Un seul calcul d'attention et un seul assemblage MultiHeadAttention pour self/cross : les instances utilisent leurs propres projections et poids. Les masques s'ajoutent aux scores après scaling, avant softmax.
+- RowWiseSoftmax.compute accepte moins l'infini pour les positions masquées ; rejeter NaN, plus l'infini et une ligne entièrement masquée.
+- PostNormResidual partage le motif dropout, addition de l'entrée et LayerNorm entre encodeur et décodeur.
+- Dans le décodeur, memory est la sortie finale de l'encodeur ; queryInput est l'état côté réponse. Cross-attention : Q depuis queryInput, K/V depuis memory. Le forward retourne des logits, sans génération, loss ou entraînement.
+- Florian indique une compréhension partielle de V1.7 malgré les tests réussis : privilégier les schémas avec requête/réponse, questions une par une et révisions différées. Ne pas marquer cette compréhension Maîtrisé.
