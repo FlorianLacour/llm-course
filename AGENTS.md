@@ -41,3 +41,5 @@
 - Pour les positions sinusoïdales, la version initiale accepte une dimension strictement positive et paire ; cette restriction est pédagogique, pas universelle. Tester les permutations en gardant les positions attachées aux indices de séquence.
 
 - Dans le FFN, les biais sont des lignes ajoutées explicitement à chaque token ; SimpleMatrix.plus ne diffuse pas une ligne sur plusieurs lignes. Relu expose apply, le FFN expose compute.
+
+- Le bloc Post-Norm actuel normalise après chaque addition résiduelle ; transmettre training aux deux dropouts. C’est un forward encodeur non masqué : pas encore de dropout sur les poids d’attention, d’entraînement ou de backward.

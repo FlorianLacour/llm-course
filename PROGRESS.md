@@ -1,5 +1,22 @@
 # Progression
 
+## Clôture et publication v1.6
+
+- Florian a assemblé les deux chemins Post-Norm ; LayerNorm/dropout fournis par l’agent à sa demande.
+- Vérification : 45 tests actifs réussis, aucun ignoré ; commit/tag v1.6 et push explicitement demandés.
+- Résidus, normalisation, paramètres gamma/beta, dropout et distinction têtes/blocs expliqués, compréhension confirmée. Gradient présenté qualitativement ; dérivation/backward en V1.8.
+- Limites : forward encodeur non masqué, sans dropout interne de l’attention, sans entraînement ni empilement.
+- Prochaine leçon autorisée : V1.7 encodeur/décodeur, commencer par leurs rôles avant toute génération de code.
+
+
+## V1.6 — Résidus, LayerNorm et dropout
+
+- Florian confirme le principe : H inclut déjà X plus attention(X), puis la seconde connexion ajoute FFN(H) à H. Les résidus ne sont pas une nouvelle matrice apprise.
+- LayerNorm et ses gamma/beta entraînables expliqués ; distinction avec la température clarifiée. Florian délègue l'implémentation.
+- Dropout expliqué : masque aléatoire à chaque application, remise à l'échelle, désactivé à l'évaluation ; 0,5 utilisé pour l'exemple, 0,1 pour le bloc.
+- LayerNorm et Dropout implémentés par l'agent avec tests ; PostNormEncoderBlock.compute laissé en TODO à Florian.
+- V1.6 toujours en cours. Aucun commit/push supplémentaire demandé.
+
 ## V1.6 — FFN/ReLU validés
 
 - Florian a implémenté ReLU et le calcul du FFN ; l’agent a corrigé le broadcasting des biais et ajouté les validations sur demande.
