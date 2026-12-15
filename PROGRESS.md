@@ -1,5 +1,20 @@
 # Progression
 
+## V1.6 — FFN/ReLU validés
+
+- Florian a implémenté ReLU et le calcul du FFN ; l’agent a corrigé le broadcasting des biais et ajouté les validations sur demande.
+- Compréhension exprimée : attention = mélange pondéré, FFN = combinaison non linéaire de caractéristiques pour chaque token, sans sélection de nouveaux tokens. À réviser à distance.
+- Vérification : clean verify réussi, 37 tests actifs, zéro échec/ignoré. Aucun entraînement.
+- Commit FFN demandé ; prochaine leçon : connexions résiduelles, puis LayerNorm/dropout/Post-Norm. V1.6 reste en cours.
+
+
+## Publication v1.5 et préparation V1.6
+
+- v1.5 publié : commit f5ac023 ; v1.4 également poussé. Mini README demandé puis publié dans fab5119, après le tag v1.5.
+- Vérification du jalon : 32 tests actifs réussis, dont deux comparaisons de permutations. Notion actualisé, V1.5 clôturée et sept séries de questions ajoutées.
+- Squelette FFN/ReLU V1.6 préparé après publication : méthodes TODO, cinq nouveaux tests actifs ; ce travail reste local et n'appartient pas au tag v1.5.
+- Prochaine action : Florian implémente Relu puis PositionWiseFeedForward ; broadcasting des biais explicite, sans mélange entre lignes.
+
 ## Jalon v1.5
 
 - Positions sinusoïdales et ajout X+P implémentés par Florian ; validations et types complétés par l’agent sur demande.

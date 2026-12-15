@@ -39,3 +39,5 @@
 - Les tags pédagogiques comme v1.4 identifient un jalon de cours, pas la version finale d’un modèle entraîné.
 
 - Pour les positions sinusoïdales, la version initiale accepte une dimension strictement positive et paire ; cette restriction est pédagogique, pas universelle. Tester les permutations en gardant les positions attachées aux indices de séquence.
+
+- Dans le FFN, les biais sont des lignes ajoutées explicitement à chaque token ; SimpleMatrix.plus ne diffuse pas une ligne sur plusieurs lignes. Relu expose apply, le FFN expose compute.
