@@ -1,4 +1,4 @@
-package dev.florian.llm.domain.model
+package dev.florian.llm.adapter.embedding
 
 import org.ejml.simple.SimpleMatrix
 import org.junit.jupiter.api.Assertions.assertEquals

@@ -1,4 +1,4 @@
-package dev.florian.llm.domain.port
+package dev.florian.llm.port.embedding
 
 import org.ejml.simple.SimpleMatrix
 

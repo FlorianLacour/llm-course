@@ -1,5 +1,72 @@
 # Progression
 
+## Jalon Git v1.4 — 15 décembre 2026
+
+- Implémentation multi-head terminée ; 23 tests actifs réussis, aucun ignoré, après réorganisation et renommages.
+- Commit et tag annoté v1.4 demandés par Florian, sans demande de push. Le jalon inclut V1.2 à V1.4 et le nettoyage port/adapter/model.
+- Florian a identifié quatre têtes de dimension 2 sur trois tokens comme une concaténation 3 × 8. Rôle de WO expliqué ; rétention à vérifier plus tard.
+- Limites : forward CPU pédagogique sans position, masque, dropout ou entraînement ; aucune spécialisation de tête démontrée.
+- Prochaine partie : V1.5 positions, à commencer sur demande.
+
+
+## Noms clarifiés après réorganisation
+
+- Port Attention renommé SelfAttention, résultat Qkv renommé QkvProjectionResult, RowSoftmax renommé RowWiseSoftmax.
+- Références, noms de fichiers, tests et documentation actualisés ; calculs conservés.
+- Les noms présents dans les entrées historiques ci-dessous correspondent aux noms utilisés à leur date de rédaction.
+
+## Convention de packages corrigée
+
+- Florian précise que MultiHeadAttention est un adaptateur. Organisation retenue : port = interfaces, adapter = implémentations, model = données.
+- Suppression du niveau domain ; déplacement des classes et tests, imports et documentation actualisés, calculs conservés.
+
+
+## Organisation des packages après V1.4
+
+- Code multi-head validé : 23 tests actifs réussis avant réorganisation.
+- Classes et ports regroupés en sous-packages embedding, projection et attention ; RowSoftmax déplacé dans domain.math. Tests déplacés avec leurs sujets.
+- Imports et chemins de documentation actualisés ; aucun calcul pédagogique modifié.
+- Ce nettoyage ne constitue pas une clôture pédagogique de V1.4 ni une autorisation de commit/push.
+
+## V1.4 — Squelette multi-head préparé
+
+- Florian a correctement identifié la concaténation de quatre sorties 3 × 2 comme une matrice 3 × 8.
+- Tête = projection QKV suivie d'une attention complète ; WO = transformation apprise après concaténation. Ces rôles ont été expliqués et Florian indique avoir compris.
+- AttentionHead.compute et MultiHeadAttention.compute laissés en TODO. Réutilisation des ports et composants existants, sans nouveau framework.
+- Six tests actifs préparés : tête seule, concaténation, WO, indépendance des contributions, dimensions invalides, entrées/poids préservés.
+- Prochaine action : implémentation par Florian, d'abord AttentionHead puis MultiHeadAttention.
+
+## V1.3 clôturée — Début V1.4
+
+- Complément RNN/complexité expliqué ; Florian confirme sa compréhension et autorise explicitement la clôture V1.3 et le passage à V1.4.
+- Roadmap Notion : V1.3 Terminé, V1.4 En cours. Cinq séries de questions RNN/complexité ajoutées aux révisions ; rétention non évaluée indépendamment.
+- Limites conservées : gradients plus tard, comparaison empirique de variance et projections partagées non exécutées. Aucun nouveau commit ni push.
+- V1.4 : commencer par plusieurs projections QKV du même X, attentions indépendantes, concaténation et WO ; aucun acquis multi-head encore évalué.
+
+## V1.3 — Code validé et suivi Notion actualisé
+
+- RowSoftmax et ScaledDotProductAttention implémentés par Florian ; retour et validations complétés par l'agent sur demande.
+- `mvn clean verify` réussi : 17 tests actifs, aucun échec ni test ignoré, dont 7 tests V1.3.
+- Scaling expliqué comme stabilisation de l'échelle avant softmax ; origine de la racine via variance/écart-type présentée sous hypothèses, sans évaluation indépendante de la dérivation.
+- Notion actualisé : roadmap En cours, connaissances Bases acquises sur le forward, journal, expériences numériques, questions ouvertes et huit séries de questions de révision avec corrections repliées.
+- Avant clôture complète : traiter limites des RNN et complexité prévues dans la fiche V1.3. Mesure empirique de variance et comparaison Q/K partagés non exécutées.
+- Les changements V1.2/V1.3 restent locaux ; aucun commit ni push de cette session.
+
+## V1.3 — Squelette préparé
+
+- Florian déclare connaître softmax. Terminologie précisée : normalisation continue, pas discrétisation.
+- Scaling par racine de dk et soustraction du maximum expliqués ; compréhension non encore évaluée indépendamment.
+- RowSoftmax et ScaledDotProductAttention laissés en TODO ; sept tests actifs préparés. Aucune implémentation d'attention écrite par l'agent.
+- La comparaison expérimentale Q/K partagés ou distincts proposée en V1.2 n'a pas été exécutée ; ne pas la déclarer terminée.
+
+## V1.2 — Exercice QKV préparé
+
+- Discussion : projections XWQ/XWK/XWV, rôle de Q/K dans les scores et de V dans le mélange ; transposition de K explicitée.
+- Florian a correctement identifié une sortie 3 × 8 quand V est de taille 3 × 8. Distinction paramètres WQ et activations Q expliquée.
+- Classes préparées : port QkvProjection, résultat Qkv, LinearQkvProjection avec méthode project laissée en TODO à Florian.
+- Vérification du squelette : compilation réussie ; cinq tests QKV actifs échouent à cause du TODO, comme attendu ; cinq tests existants passent, aucun test ignoré.
+- Prochaine étape : Florian implémente project, y compris les validations de dimensions. Scores et softmax restent en V1.3.
+
 ## 15 décembre 2026 — Initialisation locale
 
 - Source : [LLM Research Lab](https://app.notion.com/p/436f7a4154378161b663cccc2a553956) et Master Prompt.

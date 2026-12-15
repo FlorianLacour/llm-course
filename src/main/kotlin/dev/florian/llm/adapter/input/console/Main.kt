@@ -1,7 +1,7 @@
 package dev.florian.llm.adapter.input.console
 
-import dev.florian.llm.domain.model.EmbeddingTable
-import dev.florian.llm.domain.port.EmbeddingLookup
+import dev.florian.llm.adapter.embedding.EmbeddingTable
+import dev.florian.llm.port.embedding.EmbeddingLookup
 import org.ejml.simple.SimpleMatrix
 
 object Main {

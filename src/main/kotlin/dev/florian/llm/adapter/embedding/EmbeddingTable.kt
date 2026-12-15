@@ -1,6 +1,8 @@
-package dev.florian.llm.domain.model
+@file:Suppress("RedundantExplicitType")
 
-import dev.florian.llm.domain.port.EmbeddingLookup
+package dev.florian.llm.adapter.embedding
+
+import dev.florian.llm.port.embedding.EmbeddingLookup
 import org.ejml.simple.SimpleMatrix
 
 class EmbeddingTable(private val weights: SimpleMatrix) : EmbeddingLookup {

@@ -5,10 +5,10 @@ Cette liste est un repère local, pas une synchronisation automatique des statut
 
 ## V1 — Transformer original
 
-- [ ] V1.1 Tokenisation et embeddings : lookup, one-hot × E, interprétation et apprentissage.
+- [x] V1.1 Tokenisation et embeddings : lookup, one-hot × E, interprétation et apprentissage.
 - [ ] V1.2 Projections QKV.
-- [ ] V1.3 Scaled dot-product attention et softmax stable.
-- [ ] V1.4 Multi-head attention et projection de sortie.
+- [x] V1.3 Scaled dot-product attention et softmax stable.
+- [x] V1.4 Multi-head attention et projection de sortie.
 - [ ] V1.5 Positions sinusoïdales et permutations.
 - [ ] V1.6 FFN, LayerNorm, résidus, dropout et Post-Norm.
 - [ ] V1.7 Encodeur/décodeur, cross-attention, masques et logits.
@@ -24,3 +24,5 @@ V14 LoRA/QLoRA ; V15 distillation ; V16 post-training ; V17 mini DeepSeek-R1 ;
 V18 Mamba/SSM ; V19 Mixture of Agents ; futures publications.
 
 Une étape exige compréhension confirmée, calcul reproductible, code testé, expérience réelle et limites explicites.
+
+Jalon technique `v1.4` : projections QKV, softmax stable, attention et multi-head testés. V1.2 conserve une comparaison expérimentale distincts/partagés en attente ; aucun entraînement à ce stade.

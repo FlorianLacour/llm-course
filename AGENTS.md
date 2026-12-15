@@ -20,9 +20,10 @@
 ## Technique
 
 - Un module Maven, Kotlin/JVM, JDK 25, EJML et JUnit 5. Voir docs/DEMARRAGE.md.
-- Organiser le code en classes et selon les responsabilités hexagonales : domaine, ports et adaptateurs. Les adaptateurs dépendent des ports du domaine. Pas de fonctions métier au niveau fichier. Ajouter une couche application seulement lorsqu'une orchestration le justifie.
+- Organiser le code en classes avec trois packages racines : port pour les interfaces, adapter pour les implémentations et les entrées/sorties, model pour les objets de données. Les ports ne dépendent pas des adaptateurs. Pas de fonctions métier au niveau fichier.
+- Regrouper port, adapter et model par sujet : embedding, projection, attention et math si pertinent. MultiHeadAttention, AttentionHead et ScaledDotProductAttention sont des adaptateurs ; QkvProjectionResult et AttentionResult sont des modèles ; RowWiseSoftmax est dans adapter.math. Les tests reflètent les packages du code testé. Cette convention est explicitement choisie par Florian.
 - Les tests des comportements implémentés restent actifs. Pour les exercices futurs, préparer des tests exécutables qui signalent explicitement ce qui reste à faire, sans masquer le travail par `@Disabled`.
-- EJML reste une dépendance numérique assumée du domaine ; ne pas créer un framework de matrices pour l'isoler.
+- EJML reste une dépendance numérique assumée des contrats, modèles et implémentations ; ne pas créer un framework de matrices pour l'isoler.
 - Code et commentaires techniques anglais ; documentation pédagogique française. Types explicites pour privilégier la lisibilité.
 - EJML pour les opérations matricielles de base. Implémenter les mécanismes étudiés soi-même au moment utile.
 - Pas de packages vides, DSL complexe, abstraction anticipée, Autograd, GPU ou UI au démarrage.
@@ -31,3 +32,8 @@
 - Ne jamais créer, modifier ou supprimer de README sans autorisation explicite de Florian.
 - Avant un commit, actualiser les AGENTS.md existants concernés si le changement le justifie. Ne pas créer de commit ni de publication sans demande.
 - Ce projet est personnel et destiné à un dépôt public : ne pas ajouter de références, de configurations ou de données d'entreprise.
+
+## Clôture de sous-partie
+
+- Actualiser Notion (roadmap, journal, connaissances, expériences et questions ouvertes) ainsi que la progression locale. Enrichir systématiquement la page Révisions avec les acquis observés, points à consolider et exemples de questions avec corrections repliées ; ne pas attendre un rappel.
+- Les tags pédagogiques comme v1.4 identifient un jalon de cours, pas la version finale d’un modèle entraîné.

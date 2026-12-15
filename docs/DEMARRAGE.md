@@ -26,14 +26,22 @@ Exécuter `adapter/input/console/Main.kt` ou les tests directement depuis l'IDE.
 
 ## Organisation
 
-- `src/main/kotlin/dev/florian/llm` : programmes et composants introduits pendant les sessions.
-- `src/test/kotlin/dev/florian/llm` : tests numériques JUnit.
-- `ROADMAP.md` : étapes et lien vers la roadmap Notion.
-- `PROGRESS.md` : état local vérifié et point de reprise.
-- `AGENTS.md` : règles pour accompagner les prochaines sessions.
+Les chemins suivants sont relatifs à `src/main/kotlin/dev/florian/llm` :
 
-Le test initial vérifie l'intégration Kotlin/EJML/JUnit avec `[1, 2] × [3, 4]ᵀ = [11]`.
-Il ne valide pas la compréhension des embeddings.
+- `port/embedding`, `port/projection`, `port/attention` : interfaces des calculs.
+- `adapter/embedding` : implémentation de la table d'embeddings.
+- `adapter/projection` : implémentation des projections QKV.
+- `adapter/attention` : attention simple, tête et multi-head.
+- `adapter/math` : softmax par ligne.
+- `adapter/input/console` : assemblage manuel et exemple exécutable.
+- `model/projection` : résultat QkvProjectionResult.
+- `model/attention` : résultat AttentionResult.
+
+Convention choisie pour ce laboratoire : les implémentations de calcul sont des adaptateurs ; les modèles sont les objets de données.
+Les ports utilisent les modèles sans dépendre des adaptateurs. Les tests reflètent les packages des implémentations.
+EJML est utilisé directement, sans framework matriciel supplémentaire.
+
+`ROADMAP.md` donne les étapes, `PROGRESS.md` le suivi et `AGENTS.md` les règles de travail.
 
 ## Références techniques
 
