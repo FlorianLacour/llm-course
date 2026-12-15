@@ -1,5 +1,20 @@
 # Progression
 
+## Jalon v1.5
+
+- Positions sinusoïdales et ajout X+P implémentés par Florian ; validations et types complétés par l’agent sur demande.
+- Deux tests de permutation ajoutés pour comparer avant/après positions fixes ; aucun entraînement ni généralisation longue portée démontré.
+- Commit, tag v1.5 et push demandés ; prochain exercice FFN V1.6 à préparer après publication du jalon.
+
+
+## V1.5 — Exercice des positions préparé
+
+- Florian confirme comprendre pos = ligne, k = indice de paire sinus/cosinus ; la notation i avait été confondue avec l'unité imaginaire. Utiliser k et des exemples explicites.
+- Ajout X+P expliqué : même dimension, informations mélangées ; si P est connu, X se retrouve par soustraction. La multiplication n'est pas l'opération utilisée ici.
+- Squelette : port PositionalEncoding, adaptateurs SinusoidalPositionalEncoding et PositionalEmbedding, méthodes en TODO à Florian.
+- Sept tests actifs préparés : valeurs fixes, invariance à la longueur totale, normes des paires, arguments invalides, séquence vide, ajout et préservation de X.
+- V1.5 reste en cours ; expérience permutations avant/après positions non exécutée.
+
 ## Jalon Git v1.4 — 15 décembre 2026
 
 - Implémentation multi-head terminée ; 23 tests actifs réussis, aucun ignoré, après réorganisation et renommages.

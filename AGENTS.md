@@ -37,3 +37,5 @@
 
 - Actualiser Notion (roadmap, journal, connaissances, expériences et questions ouvertes) ainsi que la progression locale. Enrichir systématiquement la page Révisions avec les acquis observés, points à consolider et exemples de questions avec corrections repliées ; ne pas attendre un rappel.
 - Les tags pédagogiques comme v1.4 identifient un jalon de cours, pas la version finale d’un modèle entraîné.
+
+- Pour les positions sinusoïdales, la version initiale accepte une dimension strictement positive et paire ; cette restriction est pédagogique, pas universelle. Tester les permutations en gardant les positions attachées aux indices de séquence.

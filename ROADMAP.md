@@ -9,7 +9,7 @@ Cette liste est un repère local, pas une synchronisation automatique des statut
 - [ ] V1.2 Projections QKV.
 - [x] V1.3 Scaled dot-product attention et softmax stable.
 - [x] V1.4 Multi-head attention et projection de sortie.
-- [ ] V1.5 Positions sinusoïdales et permutations.
+- [x] V1.5 Positions sinusoïdales et permutations.
 - [ ] V1.6 FFN, LayerNorm, résidus, dropout et Post-Norm.
 - [ ] V1.7 Encodeur/décodeur, cross-attention, masques et logits.
 - [ ] V1.8 Gradients manuels, Autograd minimal et optimiseurs.
