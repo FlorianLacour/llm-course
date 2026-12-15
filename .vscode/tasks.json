@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Kotlin: run main",
+            "type": "process",
+            "command": "rtk",
+            "args": ["mvn", "compile", "exec:java"],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "JAVA_HOME": "${userHome}/Library/Java/JavaVirtualMachines/openjdk-25.0.1/Contents/Home"
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
