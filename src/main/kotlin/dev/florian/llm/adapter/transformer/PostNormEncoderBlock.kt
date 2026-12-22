@@ -17,11 +17,11 @@ class PostNormEncoderBlock(
     private val attentionResidual: PostNormResidual = PostNormResidual(attentionNorm, attentionDropout)
     private val feedForwardResidual: PostNormResidual = PostNormResidual(feedForwardNorm, feedForwardDropout)
 
-    fun compute(input: SimpleMatrix, training: Boolean): SimpleMatrix {
+    fun forward(input: SimpleMatrix, training: Boolean): SimpleMatrix {
         val attentionOutput: SimpleMatrix = attention.compute(input)
-        val attentionNormalized: SimpleMatrix = attentionResidual.apply(input, attentionOutput, training)
+        val attentionNormalized: SimpleMatrix = attentionResidual.addAndNorm(input, attentionOutput, training)
 
         val feedForwardOutput: SimpleMatrix = feedForward.compute(attentionNormalized)
-        return feedForwardResidual.apply(attentionNormalized, feedForwardOutput, training)
+        return feedForwardResidual.addAndNorm(attentionNormalized, feedForwardOutput, training)
     }
 }

@@ -11,7 +11,7 @@ class PositionalEmbeddingTest {
         val embeddings: SimpleMatrix = SimpleMatrix(arrayOf(doubleArrayOf(1.0, 2.0), doubleArrayOf(1.0, 2.0)))
         val original: SimpleMatrix = embeddings.copy()
 
-        val result: SimpleMatrix = PositionalEmbedding().addTo(embeddings)
+        val result: SimpleMatrix = PositionalEmbedding().addPositionalEncoding(embeddings)
 
         assertEquals(2, result.numRows)
         assertEquals(2, result.numCols)

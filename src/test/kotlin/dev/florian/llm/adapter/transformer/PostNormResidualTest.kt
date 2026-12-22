@@ -22,10 +22,10 @@ class PostNormResidualTest {
         val residual: PostNormResidual = PostNormResidual(
             LayerNorm(row(1.0, 1.0), row(0.0, 0.0)), Dropout(0.5, random)
         )
-        val evaluation: SimpleMatrix = residual.apply(input, transformed, false)
+        val evaluation: SimpleMatrix = residual.addAndNorm(input, transformed, false)
         assertEquals(0.0, evaluation[0, 0], 0.0)
         assertEquals(0.0, evaluation[0, 1], 0.0)
-        val training: SimpleMatrix = residual.apply(input, transformed, true)
+        val training: SimpleMatrix = residual.addAndNorm(input, transformed, true)
         assertEquals(-3.0 / sqrt(9.0 + 1e-5), training[0, 0], 1e-12)
         assertEquals(3.0 / sqrt(9.0 + 1e-5), training[0, 1], 1e-12)
         assertTrue(input.isIdentical(row(1.0, 3.0), 0.0))

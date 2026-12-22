@@ -13,10 +13,14 @@ class SinusoidalPositionalEncoding : PositionalEncoding {
         require(embeddingDimension % 2 == 0) { "Embedding dimension must be even" }
 
         val encoding: SimpleMatrix = SimpleMatrix(sequenceLength, embeddingDimension)
-        for (pos: Int in 0 until sequenceLength) {
-            for (i: Int in 0 until embeddingDimension) {
-                val angle: Double = pos / 10000.0.pow((2 * (i / 2)) / embeddingDimension.toDouble())
-                encoding[pos, i] = if (i % 2 == 0) sin(angle) else cos(angle)
+        if (sequenceLength == 0) return encoding
+
+        for (column: Int in 0 until embeddingDimension step 2) {
+            val denominator: Double = 10000.0.pow(column / embeddingDimension.toDouble())
+            for (pos: Int in 0 until sequenceLength) {
+                val angle: Double = pos / denominator
+                encoding[pos, column] = sin(angle)
+                encoding[pos, column + 1] = cos(angle)
             }
         }
         return encoding

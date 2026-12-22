@@ -14,7 +14,7 @@ class LayerNormTest {
         val beta: SimpleMatrix = SimpleMatrix(arrayOf(doubleArrayOf(1.0, -1.0)))
         val input: SimpleMatrix = SimpleMatrix(arrayOf(doubleArrayOf(2.0, 4.0), doubleArrayOf(20.0, 40.0)))
         val original: SimpleMatrix = input.copy()
-        val result: SimpleMatrix = LayerNorm(gamma, beta).compute(input)
+        val result: SimpleMatrix = LayerNorm(gamma, beta).normalize(input)
         assertEquals(2, result.numRows)
         assertEquals(2, result.numCols)
         assertEquals(1.0 - 2.0 / sqrt(1.0 + 1e-5), result[0, 0], 1e-12)
@@ -33,7 +33,7 @@ class LayerNormTest {
         val norm: LayerNorm = LayerNorm(gamma, beta)
         val input: SimpleMatrix = SimpleMatrix(arrayOf(doubleArrayOf(4.0, 4.0)))
         beta[0, 1] = 2.0
-        val result: SimpleMatrix = norm.compute(input)
+        val result: SimpleMatrix = norm.normalize(input)
         assertEquals(0.0, result[0, 0], 0.0)
         assertEquals(2.0, result[0, 1], 0.0)
     }
@@ -45,6 +45,6 @@ class LayerNormTest {
         assertThrows(IllegalArgumentException::class.java) { LayerNorm(row, row, Double.NaN) }
         assertThrows(IllegalArgumentException::class.java) { LayerNorm(SimpleMatrix(2, 2), row) }
         assertThrows(IllegalArgumentException::class.java) { LayerNorm(row, SimpleMatrix(1, 3)) }
-        assertThrows(IllegalArgumentException::class.java) { LayerNorm(row, row).compute(SimpleMatrix(1, 3)) }
+        assertThrows(IllegalArgumentException::class.java) { LayerNorm(row, row).normalize(SimpleMatrix(1, 3)) }
     }
 }

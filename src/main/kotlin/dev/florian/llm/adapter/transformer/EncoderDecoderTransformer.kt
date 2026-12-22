@@ -18,14 +18,14 @@ class EncoderDecoderTransformer(
         require(decoderInputTokenIds.isNotEmpty()) { "Decoder input sequence must not be empty" }
 
         val sourceEmbeddingsMatrix: SimpleMatrix = sourceEmbeddings.lookup(sourceTokenIds)
-        val sourcePositioned: SimpleMatrix = positions.addTo(sourceEmbeddingsMatrix)
+        val sourcePositioned: SimpleMatrix = positions.addPositionalEncoding(sourceEmbeddingsMatrix)
 
-        val memory: SimpleMatrix = encoder.compute(sourcePositioned, training)
+        val memory: SimpleMatrix = encoder.forward(sourcePositioned, training)
         val targetEmbeddingsMatrix: SimpleMatrix = targetEmbeddings.lookup(decoderInputTokenIds)
-        val targetPositioned: SimpleMatrix = positions.addTo(targetEmbeddingsMatrix)
+        val targetPositioned: SimpleMatrix = positions.addPositionalEncoding(targetEmbeddingsMatrix)
 
-        val decoderOutput: SimpleMatrix = decoder.compute(targetPositioned, memory, training)
-        return vocabularyProjection.project(decoderOutput)
+        val decoderOutput: SimpleMatrix = decoder.forward(targetPositioned, memory, training)
+        return vocabularyProjection.projectToLogits(decoderOutput)
 
     }
 }

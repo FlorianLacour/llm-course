@@ -15,16 +15,16 @@ class DecoderBlockTest {
         val memory: SimpleMatrix = TransformerFixtures.matrix(doubleArrayOf(1.0, 3.0, 0.0, -1.0), doubleArrayOf(-2.0, 0.0, 1.0, 4.0), doubleArrayOf(0.0, 2.0, 3.0, -1.0))
         val saved: SimpleMatrix = memory.copy()
         val block: PostNormDecoderBlock = TransformerFixtures.decoderBlock()
-        val first: SimpleMatrix = block.compute(input, memory, false)
+        val first: SimpleMatrix = block.forward(input, memory, false)
         val changed: SimpleMatrix = input.copy()
         changed[1, 0] = 30.0
-        val second: SimpleMatrix = block.compute(changed, memory, false)
+        val second: SimpleMatrix = block.forward(changed, memory, false)
         assertEquals(2, first.numRows)
         assertEquals(4, first.numCols)
         for (column: Int in 0 until 4) assertEquals(first[0, column], second[0, column], 1e-12)
         val otherMemory: SimpleMatrix = memory.copy()
         otherMemory[0, 1] = -20.0
-        assertFalse(first.isIdentical(block.compute(input, otherMemory, false), 1e-8))
+        assertFalse(first.isIdentical(block.forward(input, otherMemory, false), 1e-8))
         assertTrue(input.isIdentical(original, 0.0))
         assertTrue(memory.isIdentical(saved, 0.0))
     }

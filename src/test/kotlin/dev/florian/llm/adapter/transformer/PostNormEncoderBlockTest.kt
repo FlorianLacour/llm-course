@@ -27,7 +27,7 @@ class PostNormEncoderBlockTest {
             LayerNorm(row(0.0, 0.0), row(2.0, 4.0)),
             LayerNorm(row(2.0, 3.0), row(1.0, -1.0))
         )
-        val result: SimpleMatrix = block.compute(input, false)
+        val result: SimpleMatrix = block.forward(input, false)
         assertTrue(received!!.isIdentical(row(2.0, 4.0), 0.0))
         assertEquals(1.0 - 2.0 / sqrt(1.0 + 1e-5), result[0, 0], 1e-12)
         assertEquals(-1.0 + 3.0 / sqrt(1.0 + 1e-5), result[0, 1], 1e-12)
@@ -44,7 +44,7 @@ class PostNormEncoderBlockTest {
             }
         }
         val norm: LayerNorm = LayerNorm(row(1.0, 1.0), row(0.0, 0.0))
-        PostNormEncoderBlock(attention(), ffn, norm, norm).compute(row(1.0, 3.0), false)
+        PostNormEncoderBlock(attention(), ffn, norm, norm).forward(row(1.0, 3.0), false)
     }
 
     private fun attention(): MultiHeadAttention = MultiHeadAttention(

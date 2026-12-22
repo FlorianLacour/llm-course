@@ -20,8 +20,8 @@ class PositionPermutationTest {
         val input: SimpleMatrix = SimpleMatrix(arrayOf(doubleArrayOf(1.0, 0.0), doubleArrayOf(0.0, 1.0)))
         val permutation: SimpleMatrix = SimpleMatrix(arrayOf(doubleArrayOf(0.0, 1.0), doubleArrayOf(1.0, 0.0)))
         val positions: PositionalEmbedding = PositionalEmbedding()
-        val actual: SimpleMatrix = attend(positions.addTo(permutation.mult(input)))
-        val permutedOriginal: SimpleMatrix = permutation.mult(attend(positions.addTo(input)))
+        val actual: SimpleMatrix = attend(positions.addPositionalEncoding(permutation.mult(input)))
+        val permutedOriginal: SimpleMatrix = permutation.mult(attend(positions.addPositionalEncoding(input)))
         assertFalse(actual.isIdentical(permutedOriginal, 1e-6))
     }
 

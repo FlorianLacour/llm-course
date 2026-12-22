@@ -14,7 +14,7 @@ class LayerNorm(
         require(beta.numRows == 1 && beta.numCols == gamma.numCols) { "Beta must match gamma shape" }
     }
 
-    fun compute(input: SimpleMatrix): SimpleMatrix {
+    fun normalize(input: SimpleMatrix): SimpleMatrix {
         require(input.numCols == gamma.numCols) { "Input dimension must match normalization parameters" }
         val result: SimpleMatrix = SimpleMatrix(input.numRows, input.numCols)
         for (row: Int in 0 until input.numRows) {

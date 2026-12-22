@@ -23,14 +23,14 @@ class PostNormDecoderBlock(
     private val crossAttentionResidual: PostNormResidual = PostNormResidual(crossAttentionNorm, crossAttentionDropout)
     private val feedForwardResidual: PostNormResidual = PostNormResidual(feedForwardNorm, feedForwardDropout)
 
-    fun compute(input: SimpleMatrix, memory: SimpleMatrix, training: Boolean): SimpleMatrix {
+    fun forward(input: SimpleMatrix, memory: SimpleMatrix, training: Boolean): SimpleMatrix {
         val selfAttentionOutput: SimpleMatrix = selfAttention.compute(input, input, causalMask.create(input.numRows))
-        val selfAttentionNormalized: SimpleMatrix = selfAttentionResidual.apply(input, selfAttentionOutput, training)
+        val selfAttentionNormalized: SimpleMatrix = selfAttentionResidual.addAndNorm(input, selfAttentionOutput, training)
 
         val crossAttentionOutput: SimpleMatrix = crossAttention.compute(selfAttentionNormalized, memory, null)
-        val crossAttentionNormalized: SimpleMatrix = crossAttentionResidual.apply(selfAttentionNormalized, crossAttentionOutput, training)
+        val crossAttentionNormalized: SimpleMatrix = crossAttentionResidual.addAndNorm(selfAttentionNormalized, crossAttentionOutput, training)
 
         val feedForwardOutput: SimpleMatrix = feedForward.compute(crossAttentionNormalized)
-        return feedForwardResidual.apply(crossAttentionNormalized, feedForwardOutput, training)
+        return feedForwardResidual.addAndNorm(crossAttentionNormalized, feedForwardOutput, training)
     }
 }

@@ -1,5 +1,19 @@
 # Progression
 
+## Noms mathématiques des méthodes — 22 décembre 2026
+
+- À la demande de Florian, les noms suivent le vocabulaire des LLM : blocs/encodeur/décodeur `forward`, LayerNorm `normalize`, résidu Post-Norm `addAndNorm`, projection vocabulaire `projectToLogits`, ajout X + P `addPositionalEncoding`.
+- Appels, tests et fiches pédagogiques locales actualisés ; calculs inchangés. Convention ajoutée à AGENTS.md.
+- Vérification après renommage : `mvn clean verify` sous JDK 25, 70 tests réussis, aucun échec ni ignoré. Commit et push demandés par Florian ; aucun nouvel acquis pédagogique évalué.
+
+## Optimisations locales — 22 décembre 2026
+
+- MultiHeadAttention assemble les sorties dans une matrice préallouée, sans recopier les concaténations intermédiaires ; ordre des têtes conservé et nombre de lignes vérifié.
+- Positions sinusoïdales : un calcul de puissance par paire de dimensions, partagé entre sinus/cosinus et toutes les positions. Aucun cache persistant ajouté.
+- Vérification : `mvn clean verify` sous JDK 25 réussi. Aucun benchmark exécuté ; aucun gain de temps chiffré établi.
+- État pédagogique inchangé : V1.7 techniquement terminée, compréhension partielle ; V1.8 non commencée. Dernières révisions Notion du 21 décembre : KV Cache, GQA/MQA et quantification partiels, FlashAttention introduit uniquement.
+- Prochaine étape proposée : dérivées scalaires puis chain rule/backward en V1.8, sur demande, avec révisions self/cross et dimensions en parallèle. Publication des optimisations et renommages demandée par Florian.
+
 ## Clôture v1.7 demandée
 
 - Implémentation terminée, 70 tests actifs réussis ; commit, tag v1.7 et push demandés. Compréhension explicitement partielle selon Florian ; révisions renforcées requises.

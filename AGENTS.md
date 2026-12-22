@@ -25,6 +25,7 @@
 - Les tests des comportements implémentés restent actifs. Pour les exercices futurs, préparer des tests exécutables qui signalent explicitement ce qui reste à faire, sans masquer le travail par `@Disabled`.
 - EJML reste une dépendance numérique assumée des contrats, modèles et implémentations ; ne pas créer un framework de matrices pour l'isoler.
 - Code et commentaires techniques anglais ; documentation pédagogique française. Types explicites pour privilégier la lisibilité.
+- Noms des méthodes proches du vocabulaire mathématique des LLM : `forward` pour les blocs et modèles, `normalize` pour LayerNorm, `addAndNorm` pour le résidu Post-Norm, `projectToLogits` pour la projection vocabulaire et `addPositionalEncoding` pour X + P. Conserver `project` pour QKV et `compute` pour l'attention et le FFN.
 - EJML pour les opérations matricielles de base. Implémenter les mécanismes étudiés soi-même au moment utile.
 - Pas de packages vides, DSL complexe, abstraction anticipée, Autograd, GPU ou UI au démarrage.
 - Méthodes privées après les membres publics/protégés. Commentaires réservés aux raisons, contraintes et comportements non évidents.

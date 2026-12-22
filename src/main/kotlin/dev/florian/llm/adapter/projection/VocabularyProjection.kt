@@ -6,7 +6,7 @@ class VocabularyProjection(
     private val weights: SimpleMatrix,
     private val bias: SimpleMatrix
 ) {
-    fun project(input: SimpleMatrix): SimpleMatrix {
+    fun projectToLogits(input: SimpleMatrix): SimpleMatrix {
         require(input.numCols == weights.numRows) {
             "Input dimension must match vocabulary weights rows"
         }

@@ -12,8 +12,8 @@ class TransformerStacksTest {
         val input: SimpleMatrix = TransformerFixtures.matrix(doubleArrayOf(1.0, 0.0, 2.0, -1.0), doubleArrayOf(0.0, 1.0, -1.0, 2.0))
         val first: PostNormEncoderBlock = TransformerFixtures.encoderBlock()
         val second: PostNormEncoderBlock = TransformerFixtures.encoderBlock()
-        val expected: SimpleMatrix = second.compute(first.compute(input, false), false)
-        assertTrue(expected.isIdentical(TransformerEncoder(listOf(first, second)).compute(input, false), 1e-12))
+        val expected: SimpleMatrix = second.forward(first.forward(input, false), false)
+        assertTrue(expected.isIdentical(TransformerEncoder(listOf(first, second)).forward(input, false), 1e-12))
     }
 
     @Test
@@ -22,17 +22,17 @@ class TransformerStacksTest {
         val memory: SimpleMatrix = TransformerFixtures.matrix(doubleArrayOf(0.0, 1.0, -1.0, 2.0), doubleArrayOf(1.0, 2.0, 3.0, 4.0))
         val first: PostNormDecoderBlock = TransformerFixtures.decoderBlock()
         val second: PostNormDecoderBlock = TransformerFixtures.decoderBlock()
-        val expected: SimpleMatrix = second.compute(first.compute(input, memory, false), memory, false)
-        assertTrue(expected.isIdentical(TransformerDecoder(listOf(first, second)).compute(input, memory, false), 1e-12))
+        val expected: SimpleMatrix = second.forward(first.forward(input, memory, false), memory, false)
+        assertTrue(expected.isIdentical(TransformerDecoder(listOf(first, second)).forward(input, memory, false), 1e-12))
     }
 
     @Test
     fun `empty encoder stack is rejected`() {
-        assertThrows(IllegalArgumentException::class.java) { TransformerEncoder(emptyList()).compute(SimpleMatrix(1, 4), false) }
+        assertThrows(IllegalArgumentException::class.java) { TransformerEncoder(emptyList()).forward(SimpleMatrix(1, 4), false) }
     }
 
     @Test
     fun `empty decoder stack is rejected`() {
-        assertThrows(IllegalArgumentException::class.java) { TransformerDecoder(emptyList()).compute(SimpleMatrix(1, 4), SimpleMatrix(2, 4), false) }
+        assertThrows(IllegalArgumentException::class.java) { TransformerDecoder(emptyList()).forward(SimpleMatrix(1, 4), SimpleMatrix(2, 4), false) }
     }
 }

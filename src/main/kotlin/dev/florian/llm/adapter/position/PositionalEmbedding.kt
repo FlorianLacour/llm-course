@@ -6,7 +6,7 @@ import org.ejml.simple.SimpleMatrix
 class PositionalEmbedding(
     private val encoding: PositionalEncoding = SinusoidalPositionalEncoding()
 ) {
-    fun addTo(embeddings: SimpleMatrix): SimpleMatrix {
+    fun addPositionalEncoding(embeddings: SimpleMatrix): SimpleMatrix {
         val positionalEncoding: SimpleMatrix = encoding.encode(embeddings.numRows, embeddings.numCols)
         return embeddings.plus(positionalEncoding)
     }

@@ -15,12 +15,19 @@ class MultiHeadAttention(
         val headOutputs: List<SimpleMatrix> = heads.map { head: AttentionHeadComputation ->
             head.compute(queryInput, memory, mask)
         }
-        val concatenated: SimpleMatrix = headOutputs.reduce { acc: SimpleMatrix, matrix: SimpleMatrix ->
-            acc.concatColumns(matrix)
+        val totalColumns: Int = headOutputs.sumOf { output: SimpleMatrix -> output.numCols }
+        require(totalColumns == outputWeights.numRows) {
+            "Concatenated dimension must match output weights rows"
+        }
+        require(headOutputs.all { output: SimpleMatrix -> output.numRows == queryInput.numRows }) {
+            "Head outputs must have one row per query token"
         }
 
-        require(concatenated.numCols == outputWeights.numRows) {
-            "Concatenated dimension must match output weights rows"
+        val concatenated: SimpleMatrix = SimpleMatrix(queryInput.numRows, totalColumns)
+        var columnOffset: Int = 0
+        for (output: SimpleMatrix in headOutputs) {
+            concatenated.insertIntoThis(0, columnOffset, output)
+            columnOffset += output.numCols
         }
 
         return concatenated.mult(outputWeights)
