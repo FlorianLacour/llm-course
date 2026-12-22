@@ -52,3 +52,19 @@
 - PostNormResidual partage le motif dropout, addition de l'entrée et LayerNorm entre encodeur et décodeur.
 - Dans le décodeur, memory est la sortie finale de l'encodeur ; queryInput est l'état côté réponse. Cross-attention : Q depuis queryInput, K/V depuis memory. Le forward retourne des logits, sans génération, loss ou entraînement.
 - Florian indique une compréhension partielle de V1.7 malgré les tests réussis : privilégier les schémas avec requête/réponse, questions une par une et révisions différées. Ne pas marquer cette compréhension Maîtrisé.
+
+## V1.8 — Gradients
+
+- Florian indique être prêt à recevoir des questions sur les mathématiques déjà abordées en V1, notamment dérivées, règle de chaîne, gradients matriciels et backward FFN. Poser une question à la fois pour évaluer et consolider à partir de ses réponses ; cette disponibilité ne constitue pas une déclaration de maîtrise et ne clôt aucune lacune sans vérification.
+
+- Exercice courant : adapter/autograd/Scalar. add, multiply, relu, backward et le parcours topologique restent en TODO à Florian. Un Scalar est un nœud identifié par référence, avec valeur immuable et gradient modifiable par ses opérations. backward(seed=1) remet à zéro tous les gradients atteignables puis recalcule ce graphe : accumulation entre branches, pas entre appels. Aucun opérateur Kotlin, tenseur, optimiseur ni intégration au Transformer dans cet exercice.
+
+- PositionWiseFeedForward.backward(pass, outputGradient) est vérifié : Florian a écrit l'assemblage avec guidage ligne par ligne ; l'agent a ajouté le return nommé et dX à sa demande explicite. forward retourne un FeedForwardPass avec X copié, Z avant ReLU, H après ReLU et Y ; compute conserve sa sortie matricielle. FeedForwardGradients regroupe dX/dW1/db1/dW2/db2. Traiter le pass en lecture seule et conserver les poids du forward jusqu'au backward ; pas de cache global du dernier appel ni de mise à jour des poids dans backward. Compréhension partielle : reprendre progressivement les rôles de X/Z/H/G et des cinq gradients.
+
+- Relu.backward(input, outputGradient) implémenté par Florian et vérifié. input est Z avant activation ; dérivée conventionnelle nulle à zéro. Différences finies hors zéro uniquement car ReLU n'y est pas dérivable.
+
+- V1.8 commencée : dérivées, règle de chaîne, gradients scalaires/matriciels et backward FFN abordés avec guidage. Réactiver les automatismes progressivement ; ne pas présumer une maîtrise durable.
+- Garder x pour l'entrée, w pour un poids, y pour la cible et ŷ pour la prédiction. Le chapeau ne désigne pas une dérivée. z/h sont les valeurs avant/après activation, pas deux couches distinctes.
+- HalfMeanSquaredError.compute et backward sont implémentés par Florian et vérifiés, gradient checking inclus. Perte = somme des erreurs au carré divisée par 2N, N = nombre total de cases. Le backward retourne le gradient des prédictions sans modifier les entrées ; pas de seconde moyenne en aval. Le diviseur N vient de la réduction choisie par la perte, pas du fait d'utiliser une matrice ; point à réactiver après un premier oubli dans backward.
+- Les backward de la perte, de la projection, de ReLU et du FFN sont vérifiés ; Autograd est préparé en squelette uniquement, optimiseur et backward Transformer complet non implémentés. Voir docs/V1.8-GRADIENTS.md et docs/V1.8-AUTOGRAD-SCALAIRE.md.
+- VocabularyProjection.backward(input, outputGradient) implémenté par Florian et vérifié par différences finies sur X/W/b. Réutiliser le forward existant ; LinearProjectionGradients regroupe dX/dW/db. Le gradient reçu G inclut déjà la réduction de la perte : ne pas diviser une seconde fois ni mettre à jour les paramètres dans backward.

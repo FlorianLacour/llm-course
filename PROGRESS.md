@@ -1,5 +1,78 @@
 # Progression
 
+## Point de reprise et publication demandée — 22 décembre 2026
+
+- Florian demande d'indiquer dans Notion qu'il est prêt pour des questions sur les mathématiques déjà abordées. Révisions autorisées une question à la fois, sans déclarer une maîtrise du seul fait des tests ou de cette disponibilité.
+- Situation V1 : forward jusqu'à V1.7 implémenté ; comparaison QKV distincts/partagés V1.2 encore ouverte. V1.8 en cours : perte, projection linéaire, ReLU et backward FFN vérifiés ; Autograd scalaire en squelette TODO et optimiseurs à implémenter. V1.9 et entraînement Transformer non commencés.
+- Commit et push de l'état courant explicitement demandés, y compris le squelette Autograd avec ses tests actifs. Dernière vérification complète du même code : compilation réussie, 115 tests exécutés, 101 réussis, 14 erreurs NotImplementedError attendues sur les TODO Autograd, aucun ignoré. Les 99 tests des implémentations précédentes restent réussis.
+- L'ancienne copie locale Embeddings.kt reste hors du commit ; aucun changement README ni nouveau tag de cours.
+
+## V1.8 — Autograd scalaire préparé — 22 décembre 2026
+
+- À la demande de Florian, signatures et seize tests préparés pour Scalar dans adapter.autograd. Champs : valeur immuable, gradient, parents et règle locale de backward. add/multiply/relu, parcours topologique et backward laissés en TODO ; seules la construction des feuilles et les validations de valeurs finies sont fournies.
+- Contrat pédagogique explicite : chaque backward remet à zéro les gradients des ancêtres atteignables et de sa sortie, utilise seed=1 par défaut puis recalcule ce graphe. Contributions additionnées entre branches ; pas d'accumulation entre appels. Identité des nœuds par référence, même si leurs valeurs numériques sont égales. Pas de mise à jour des paramètres.
+- Seize tests actifs : opérations et gradients reçus, ReLU et zéros, même opérande réutilisé, embranchement partagé, nœuds distincts de même valeur, chaîne du cours, différences finies dans les deux régions ReLU, appels répétés avec seeds différents et graphe indépendant. Contrôle numérique préparé : epsilon 1e−6, tolérance 1e−8, hors zéro.
+- Vérification complète du squelette sous JDK 25 : compilation réussie ; 115 tests exécutés, 101 réussis (99 précédents + 2 nouveaux), 14 erreurs NotImplementedError attendues sur les TODO, aucun ignoré. Aucun calcul Autograd ou contrôle numérique de ce moteur encore abouti. Compréhension non réévaluée par ce squelette.
+- Prochaine action : Florian commence par Scalar.add et la structure d'un nœud, puis avance progressivement vers le parcours/backward, multiply et relu. Voir docs/V1.8-AUTOGRAD-SCALAIRE.md. Aucun entraînement, optimiseur, commit ou push.
+
+## V1.8 — Backward FFN vérifié — 22 décembre 2026
+
+- Florian a écrit les gradients W2/b2, le gradient vers H, l'appel Relu.backward et les gradients W1/b1 avec accompagnement une ligne à la fois. Après demande explicite, l'agent a corrigé le return nommé et ajouté dX = dZ W1ᵀ, avec types explicites sur les variables intermédiaires.
+- Vérification complète exécutée : `mvn clean verify` sous JDK 25, 99 tests réussis, aucun échec/erreur/ignoré. Les huit tests FFN passent, dont différences finies via la perte sur X/W1/b1/W2/b2 (epsilon 1e−6, tolérance 1e−7), préservation des matrices et indépendance des passes.
+- Exercice techniquement validé, compréhension partielle : Florian s'est dit perdu au début de l'assemblage ; première tentative confondant forward et gradient des poids de sortie. Rôles du pass, des intermédiaires, du gradient reçu et des cinq résultats repris progressivement. Ne pas déduire une maîtrise autonome des tests.
+- Perte, projection, ReLU et FFN ont leur backward. Autograd, optimiseur, backward Transformer complet et entraînement restent à faire. Prochaine étape sur demande : reprise courte du FFN puis suite V1.8. Aucun commit ni push demandé pour V1.8.
+
+## V1.8 — Exercice backward FFN préparé — 22 décembre 2026
+
+- À la demande de Florian, signatures et huit tests préparés. PositionWiseFeedForward.forward retourne FeedForwardPass (X copié, Z avant ReLU, H après ReLU, Y) à partir des calculs existants conservés ; compute reste compatible et retourne Y. backward(pass, outputGradient) reste en TODO, validations de formes fournies.
+- FeedForwardGradients regroupe les cinq matrices dX/dW1/db1/dW2/db2. Assemblage à écrire par Florian : linéaire de sortie, Relu.backward, linéaire d'entrée. Aucune nouvelle moyenne ni mise à jour ; les poids doivent rester ceux du forward.
+- Huit tests actifs : valeurs du forward et copie de X, cinq gradients manuels en expansion 2→3→2, gradient nul, unités inactives/zéro et biais de sortie, préservation/indépendance, formes invalides, passes indépendants et différences finies via la perte sur X et les quatre paramètres. Données hors du coude ReLU pour les différences finies, epsilon 1e−6, tolérance 1e−7.
+- Vérification exécutée sous JDK 25 : compilation réussie ; 99 tests exécutés, 93 réussis (91 précédents + 2 nouveaux), 6 erreurs NotImplementedError attendues sur le TODO, aucun ignoré. Nouveau gradient checking FFN préparé mais non abouti.
+- Prochaine action : Florian implémente backward. Aucun calcul de backward FFN écrit par l'agent, aucun entraînement, commit ni push. V1.8 reste en cours ; rétention à réévaluer.
+
+## V1.8 — Backward ReLU vérifié — 22 décembre 2026
+
+- Relu.backward implémenté par Florian sans correction du calcul par l'agent : gradient reçu transmis pour Z>0, zéro sinon, résultat indépendant et arguments préservés.
+- Vérification complète exécutée : `mvn clean verify` sous JDK 25, 91 tests réussis, aucun échec/erreur/ignoré. Les six tests ReLU incluent gradients négatifs, convention aux zéros signés et différences finies hors zéro (epsilon 1e−6, tolérance 1e−8).
+- Perte, projection linéaire et ReLU ont désormais leur backward testé. Prochaine étape sur demande : assemblage du backward FFN. Pas encore d'entraînement, d'Autograd ou de backward Transformer complet. Rétention à réévaluer, V1.8 reste en cours. Aucun commit ni push.
+
+## V1.8 — Backward ReLU préparé — 22 décembre 2026
+
+- Relu.backward(input, outputGradient) préparé en TODO à Florian. input = Z avant activation, outputGradient = dL/dH reçu ; nouvelle matrice dL/dZ de même forme, aucune mutation ni moyenne supplémentaire, dérivée conventionnelle nulle à zéro.
+- Six tests actifs : masque rectangulaire et gradient négatif, zéros signés, gradient reçu nul, préservation/indépendance, formes et différences finies hors zéro.
+- Vérification sous JDK 25 : compilation réussie ; 91 tests exécutés, 86 réussis (85 existants + validation des formes), 5 erreurs NotImplementedError sur le TODO, aucun ignoré. Nouveau contrôle numérique non abouti.
+- Prochaine action : Florian implémente Relu.backward ; FFN ensuite sur demande. Aucun commit/push, aucun nouvel acquis évalué.
+
+## V1.8 — Backward linéaire vérifié — 22 décembre 2026
+
+- VocabularyProjection.backward implémenté par Florian : dX = GWᵀ, dW = XᵀG et somme des lignes pour db en forme 1×dSortie. Calculs conservés sans correction par l’agent. Entrées et paramètres préservés, aucune seconde moyenne ni mise à jour des poids.
+- Vérification exécutée : `mvn clean verify` sous JDK 25, 85 tests réussis, aucun échec/erreur/ignoré. Les cinq tests du backward incluent valeurs rectangulaires et différences finies via la perte sur X, W et b (epsilon 1e−6, tolérance 1e−7).
+- Exercice techniquement validé ; formules et dimensions expliquées pendant l’implémentation, rétention autonome à vérifier. V1.8 reste en cours. Prochaine étape sur demande : backward ReLU, puis FFN. Aucun commit ni push.
+
+## V1.8 — Exercice backward linéaire préparé — 22 décembre 2026
+
+- Sur demande de poursuivre, VocabularyProjection expose maintenant backward(input, outputGradient), laissé en TODO à Florian. Le forward et ses calculs sont conservés ; validations de formes partagées via un helper privé. Modèle LinearProjectionGradients : inputGradient, weightGradient et biasGradient.
+- G reçu représente ∂L/∂Y, pas les cibles ni les logits. Résultats attendus : dX = GWᵀ, dW = XᵀG, db = somme des lignes. Ne pas moyenner une seconde fois ni modifier les poids pendant le backward.
+- Cinq tests actifs ajoutés : projection rectangulaire, gradient nul, préservation, dimensions et différences finies de la perte sur X/W/b. Vérification du squelette : compilation réussie, 85 tests exécutés, 81 réussis, 4 erreurs attendues sur le TODO, aucun ignoré. Les 80 tests précédents restent réussis ; le nouveau gradient checking n'a pas encore abouti.
+- Prochaine action : Florian implémente les trois calculs de VocabularyProjection.backward. Aucun nouveau calcul écrit par l'agent, aucun entraînement, commit ou push. V1.8 reste en cours ; révisions progressives conservées.
+
+## V1.8 — Perte et premier backward vérifiés — 22 décembre 2026
+
+- Florian a implémenté compute puis backward de HalfMeanSquaredError. Première version du backward sans division par N : 7 tests réussis, 3 échecs (batch, plusieurs colonnes, différences finies). Florian a ajouté la division après explication ; calculs conservés par l'agent.
+- Point pédagogique à réactiver : N = lignes × colonnes parce que la perte moyenne toutes les cases, pas parce que tout gradient matriciel doit être normalisé. Le facteur 1/2 du carré disparaît à la dérivation ; le facteur 1/N reste. Ne pas appliquer une seconde moyenne en aval.
+- Vérification complète exécutée : `mvn clean verify` sous JDK 25, 80 tests réussis, zéro échec/erreur/ignoré. Les 10 tests de perte incluent un gradient checking centré sur une matrice 2×3, epsilon 1e−6, tolérance 1e−8. Cette fois le contrôle numérique logiciel a abouti.
+- Exercice techniquement validé, compréhension et rétention à consolider. V1.8 toujours en cours ; prochaine étape sur demande : backward linéaire/ReLU/FFN, puis Autograd minimal et optimiseurs. Aucun entraînement ni backward Transformer complet. Aucun commit/push demandé pour V1.8.
+
+## V1.8 — Introduction et premier exercice préparé — 22 décembre 2026
+
+- Démarrage explicitement demandé par Florian. Dérivée comme limite, règle de chaîne, perte quadratique, mise à jour SGD, poids/biais, deux couches, ReLU et gradients négatifs, accumulation aux embranchements, ordre inverse et paramètres inchangés jusqu'à la fin du backward expliqués.
+- Réponses correctes observées sur plusieurs gradients guidés, dont dL/dw = 8 sur deux couches, gradients −6/−2 et −3,6 vers une entrée, masque ReLU matriciel [[5,0],[0,−6]] et dH = [−6,−8] dans l'exemple FFN. Plusieurs réponses numériques ont été précédées de formules ou corrections : compréhension Partiel, rétention non testée.
+- Confusions travaillées : ŷ pris pour une dérivée, cible vs poids, signes du carré et de la mise à jour, db/db = 1, gradient négatif vs entrée négative ReLU, z/h pris pour deux couches. Florian demande de réactiver ces automatismes au fil du cours, comme V1.7.
+- Transpositions XᵀG et GWᵀ dérivées sur un petit exemple ; biais partagé, moyenne du batch, gradient checking centré et backward FFN déroulés sur papier. Principe d'Autograd expliqué, sans moteur implémenté. Les valeurs finales des paramètres ne sont pas fournies : seules les cibles le sont.
+- Squelette adapter/loss/HalfMeanSquaredError : compute et backward restent en TODO. Validations fournies ; moyenne sur toutes les cases avec facteur 1/2, cf. docs/V1.8-GRADIENTS.md. Dix tests actifs préparés, dont un gradient checking matriciel.
+- Vérification exécutée sous JDK 25 : compilation réussie ; 80 tests exécutés, 73 réussis (70 anciens + 3 validations), 7 erreurs attendues sur les TODO, aucun test ignoré. Le build complet reste rouge tant que l'exercice n'est pas implémenté ; le gradient checking n'a pas encore abouti.
+- Prochaine action : Florian implémente compute puis backward de la perte ; ensuite backward manuels linéaire/ReLU/FFN, puis Autograd minimal et optimiseurs. Pas d'entraînement ni de backward Transformer complet ; V1.8 reste en cours. Aucun commit ni push demandé pour ce squelette.
+
 ## Noms mathématiques des méthodes — 22 décembre 2026
 
 - À la demande de Florian, les noms suivent le vocabulaire des LLM : blocs/encodeur/décodeur `forward`, LayerNorm `normalize`, résidu Post-Norm `addAndNorm`, projection vocabulaire `projectToLogits`, ajout X + P `addPositionalEncoding`.
